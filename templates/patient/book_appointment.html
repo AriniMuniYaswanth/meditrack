@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-calendar-plus"></i> Book an Appointment</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card content-card">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="doctor_id" class="form-label">{{ form.doctor_id.label.text }}</label>
+                        {{ form.doctor_id(class="form-select", id="doctor_id") }}
+                        {% for error in form.doctor_id.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">{{ form.date.label.text }}</label>
+                            {{ form.date(class="form-control", type="date", id="date") }}
+                            {% for error in form.date.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="time" class="form-label">{{ form.time.label.text }}</label>
+                            {{ form.time(class="form-select", id="time") }}
+                            {% for error in form.time.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">{{ form.reason.label.text }}</label>
+                        {{ form.reason(class="form-control", rows="3", placeholder="Describe your symptoms or reason for
+                        visit…", id="reason") }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Confirm Booking
+                    </button>
+                    <a href="{{ url_for('patient.dashboard') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

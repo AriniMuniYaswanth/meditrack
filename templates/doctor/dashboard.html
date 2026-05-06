@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+    <p>Welcome, <strong>Dr. {{ current_user.name }}</strong></p>
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="stat-card stat-card--primary">
+            <div class="stat-icon"><i class="bi bi-calendar-day"></i></div>
+            <div class="stat-info">
+                <h3>{{ today_appts|length }}</h3>
+                <p>Today</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card stat-card--warning">
+            <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+            <div class="stat-info">
+                <h3>{{ pending_count }}</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card stat-card--success">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-info">
+                <h3>{{ total_patients }}</h3>
+                <p>Patients</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card stat-card--info">
+            <div class="stat-icon"><i class="bi bi-journal-medical"></i></div>
+            <div class="stat-info">
+                <h3>{{ total_records }}</h3>
+                <p>Records</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Today's Appointments -->
+<div class="card content-card">
+    <div class="card-header">
+        <h5><i class="bi bi-calendar-day"></i> Today's Appointments</h5>
+    </div>
+    <div class="card-body">
+        {% if today_appts %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in today_appts %}
+                    <tr>
+                        <td>{{ appt.time }}</td>
+                        <td>{{ appt.patient_profile.user.name }}</td>
+                        <td>{{ appt.reason or '—' }}</td>
+                        <td><span
+                                class="badge bg-{{ 'warning' if appt.status=='pending' else ('success' if appt.status=='approved' else ('info' if appt.status=='completed' else 'danger')) }}">{{
+                                appt.status|capitalize }}</span></td>
+                        <td>
+                            {% if appt.status == 'pending' %}
+                            <a href="{{ url_for('doctor.approve_appointment', appt_id=appt.id) }}"
+                                class="btn btn-sm btn-success"><i class="bi bi-check"></i></a>
+                            <a href="{{ url_for('doctor.reject_appointment', appt_id=appt.id) }}"
+                                class="btn btn-sm btn-danger"><i class="bi bi-x"></i></a>
+                            {% elif appt.status == 'approved' %}
+                            <a href="{{ url_for('doctor.complete_appointment', appt_id=appt.id) }}"
+                                class="btn btn-sm btn-info"><i class="bi bi-check-all"></i> Complete</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-4">No appointments scheduled for today.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

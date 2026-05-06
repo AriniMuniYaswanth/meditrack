@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Add Medical Record – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-journal-plus"></i> Add Medical Record</h1>
+    <p>Patient: <strong>{{ patient.user.name }}</strong></p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card content-card">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="diagnosis" class="form-label">{{ form.diagnosis.label.text }}</label>
+                        {{ form.diagnosis(class="form-control", rows="3", id="diagnosis") }}
+                        {% for error in form.diagnosis.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">{{ form.notes.label.text }}</label>
+                        {{ form.notes(class="form-control", rows="3", placeholder="Additional clinical notes…",
+                        id="notes") }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save & Add Prescriptions
+                    </button>
+                    <a href="{{ url_for('doctor.patients') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

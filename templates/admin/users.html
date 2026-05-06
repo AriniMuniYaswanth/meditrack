@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Manage Users – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-person-badge"></i> All Users</h1>
+</div>
+
+<div class="card content-card">
+    <div class="card-body">
+        {% if users.items %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users.items %}
+                    <tr>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td><span
+                                class="badge bg-{{ 'danger' if u.role=='admin' else ('primary' if u.role=='doctor' else 'secondary') }}">{{
+                                u.role|capitalize }}</span></td>
+                        <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            {% if u.id != current_user.id %}
+                            <a href="{{ url_for('admin.delete_user', user_id=u.id) }}"
+                                class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete {{ u.name }}?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                            {% else %}
+                            <span class="text-muted">You</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- Pagination -->
+        {% if users.has_prev or users.has_next %}
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                <li class="page-item {% if not users.has_prev %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.users', page=users.prev_num) }}">Previous</a>
+                </li>
+                {% for p in users.iter_pages() %}
+                {% if p %}
+                <li class="page-item {% if p == users.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.users', page=p) }}">{{ p }}</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+                {% endif %}
+                {% endfor %}
+                <li class="page-item {% if not users.has_next %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.users', page=users.next_num) }}">Next</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <p class="text-muted text-center py-4">No users found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

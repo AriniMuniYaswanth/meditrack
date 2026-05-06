@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Availability – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-clock"></i> Availability Schedule</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card content-card">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="available_days" class="form-label">{{ form.available_days.label.text }}</label>
+                        {{ form.available_days(class="form-control", placeholder="Mon,Tue,Wed,Thu,Fri",
+                        id="available_days") }}
+                        <small class="text-muted">Comma-separated days, e.g. Mon,Tue,Wed</small>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="available_from" class="form-label">{{ form.available_from.label.text }}</label>
+                            {{ form.available_from(class="form-control", placeholder="09:00", id="available_from") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="available_to" class="form-label">{{ form.available_to.label.text }}</label>
+                            {{ form.available_to(class="form-control", placeholder="17:00", id="available_to") }}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Update Schedule
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

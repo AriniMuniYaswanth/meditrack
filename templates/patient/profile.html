@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My Profile – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-person-gear"></i> My Profile</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card content-card">
+            <div class="card-body p-4">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">{{ form.name.label.text }}</label>
+                        {{ form.name(class="form-control", id="name") }}
+                        {% for error in form.name.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">{{ form.phone.label.text }}</label>
+                            {{ form.phone(class="form-control", id="phone") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="date_of_birth" class="form-label">{{ form.date_of_birth.label.text }}</label>
+                            {{ form.date_of_birth(class="form-control", type="date", id="date_of_birth") }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="gender" class="form-label">{{ form.gender.label.text }}</label>
+                            {{ form.gender(class="form-select", id="gender") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="blood_group" class="form-label">{{ form.blood_group.label.text }}</label>
+                            {{ form.blood_group(class="form-select", id="blood_group") }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">{{ form.address.label.text }}</label>
+                        {{ form.address(class="form-control", rows="3", id="address") }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

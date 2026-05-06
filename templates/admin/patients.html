@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Patients – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-people"></i> All Patients</h1>
+</div>
+
+<div class="card content-card">
+    <div class="card-body">
+        {% if patients.items %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in patients.items %}
+                    <tr>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.email }}</td>
+                        <td>{{ p.created_at.strftime('%b %d, %Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- Pagination -->
+        {% if patients.has_prev or patients.has_next %}
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                <li class="page-item {% if not patients.has_prev %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.patients', page=patients.prev_num) }}">Previous</a>
+                </li>
+                {% for p in patients.iter_pages() %}
+                {% if p %}
+                <li class="page-item {% if p == patients.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.patients', page=p) }}">{{ p }}</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+                {% endif %}
+                {% endfor %}
+                <li class="page-item {% if not patients.has_next %}disabled{% endif %}">
+                    <a class="page-link" href="{{ url_for('admin.patients', page=patients.next_num) }}">Next</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <p class="text-muted text-center py-4">No patients registered yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

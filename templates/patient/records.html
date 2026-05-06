@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Medical Records – MediTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-file-medical"></i> Medical Records</h1>
+</div>
+
+{% if records.items %}
+{% for rec in records.items %}
+<div class="card content-card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h6 class="mb-0"><i class="bi bi-journal-medical"></i> Record #{{ rec.id }} — {{ rec.date.strftime('%b %d, %Y')
+            }}</h6>
+        <span class="badge bg-primary">Dr. {{ rec.doctor.user.name }}</span>
+    </div>
+    <div class="card-body">
+        <p><strong>Diagnosis:</strong> {{ rec.diagnosis }}</p>
+        {% if rec.notes %}
+        <p><strong>Notes:</strong> {{ rec.notes }}</p>
+        {% endif %}
+
+        {% if rec.prescriptions %}
+        <h6 class="mt-3"><i class="bi bi-capsule"></i> Prescriptions</h6>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rx in rec.prescriptions %}
+                    <tr>
+                        <td>{{ rx.medicine_name }}</td>
+                        <td>{{ rx.dosage or '—' }}</td>
+                        <td>{{ rx.duration or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+<!-- Pagination -->
+{% if records.has_prev or records.has_next %}
+<nav class="mt-3">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if not records.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('patient.records', page=records.prev_num) }}">Previous</a>
+        </li>
+        {% for p in records.iter_pages() %}
+        {% if p %}
+        <li class="page-item {% if p == records.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('patient.records', page=p) }}">{{ p }}</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not records.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('patient.records', page=records.next_num) }}">Next</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="card content-card">
+    <div class="card-body text-center py-4">
+        <p class="text-muted">No medical records found.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
